@@ -1,0 +1,37 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# Environment Variables & Sensitive Files
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secrets*.json
+
+# Vercel Deployment Metadata
+.vercel/
+
+# Local Backups, Scratch & Archives
+backup_original/
+scratch/
+*.zip
+
+# Local Academic Documents & Presentations
+internship_report/
+AI_Placement_Assistant_Presentation*.pptx
+AI_Placement_Assistant_Presentation*.pdf
+
+# Logs & OS Metadata
+*.log
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #0b0e14;
+    --card-bg: #131822;
+    --card-border: #1e2638;
+    --accent-amber: #f59e0b;
+    --accent-amber-glow: rgba(245, 158, 11, 0.25);
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Card styling utilities */
+.glass-card {
+  background: rgba(19, 24, 34, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(38, 48, 71, 0.7);
+  border-radius: 0.75rem;
+}
+
+.glass-card-hover {
+  transition: all 0.25s ease-in-out;
+}
+.glass-card-hover:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 4px 20px -2px rgba(245, 158, 11, 0.15);
+}
+
+/* Breathing Golden Glow Animation */
+@keyframes slowBreathingExact {
+  0%, 100% {
+    opacity: 0.23;
+    filter: drop-shadow(0 0 8px rgba(255, 157, 24, 0.3)) brightness(1);
+  }
+  50% {
+    opacity: 0.28;
+    filter: drop-shadow(0 0 16px rgba(255, 181, 46, 0.5)) brightness(1.1);
+  }
+}
+
+.animate-slow-breath-exact {
+  animation: slowBreathingExact 7.5s ease-in-out infinite;
+}
+
+/* Gentle Sway */
+@keyframes gentleBranchSway {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  35% {
+    transform: rotate(-0.6deg) translateY(-1px);
+  }
+  70% {
+    transform: rotate(0.6deg) translateY(0.5px);
+  }
+}
+
+.animate-branch-breeze {
+  transform-origin: bottom center;
+  animation: gentleBranchSway 9s ease-in-out infinite;
+}
+
+.glow-amber-box {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.2);
+}
+
+.text-gradient-amber {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium Interactive Glass Card */
+.glass-card-interactive {
+  background: rgba(19, 24, 34, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(38, 48, 71, 0.7);
+  border-radius: 0.85rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 12px 35px -5px rgba(245, 158, 11, 0.2), 0 4px 15px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* Animated Golden Shimmer Button Effect */
+@keyframes shimmerLight {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 35%, #ffffff 50%, #fbbf24 65%, #d97706 100%);
+  background-size: 200% 100%;
+  animation: shimmerLight 4s infinite linear;
+  transition: all 0.25s ease;
+}
+.btn-shimmer:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  box-shadow: 0 6px 25px rgba(245, 158, 11, 0.45);
+}
+
+/* Glowing Pulse Rings */
+@keyframes pulseGlowRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+  }
+}
+
+.pulse-ring-amber {
+  animation: pulseGlowRing 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+@keyframes pulseEmeraldRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+}
+
+.pulse-ring-emerald {
+  animation: pulseEmeraldRing 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Blue Neon Pulse Ring */
+@keyframes pulseBlueRing {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(59, 130, 246, 0);
+  }
+}
+
+.pulse-ring-blue {
+  animation: pulseBlueRing 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Floating Animation */
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 4s ease-in-out infinite;
+}
+
+/* Smooth View Entrance Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D Card Hover & Elevate Effect */
+.card-3d-hover {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card-3d-hover:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 14px 35px -5px rgba(245, 158, 11, 0.2), 0 8px 20px -3px rgba(0, 0, 0, 0.6);
+}
+
+/* Continuous Sparkling Gradient Text Animation */
+@keyframes textShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.shimmer-text-animated {
+  background: linear-gradient(270deg, #fbbf24, #f59e0b, #ffffff, #fbbf24, #d97706);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShine 5s ease infinite;
+}
+
+/* ==========================================================================
+   ADVANCED SCORE VISUALS & ANIMATION EFFECTS
+   ========================================================================== */
+
+/* 1. Solar Flare Gold Glow (Dashboard Readiness Score) */
+.score-gold-flare {
+  background: linear-gradient(135deg, #ffe066 0%, #f59e0b 50%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.65));
+}
+
+/* 2. Cyber Laser Cyan/Teal Neon */
+.score-cyber-neon {
+  background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.75));
+}
+
+/* 3. Electric Blue Neon (Current Resume Score) */
+.score-blue-neon {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(59, 130, 246, 0.9));
+}
+
+/* 4. Emerald Hologram Matrix */
+.score-emerald-matrix {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.75));
+}
+
+/* 5. Purple Holographic Arc */
+.score-purple-hologram {
+  background: linear-gradient(135deg, #c084fc 0%, #a855f7 50%, #7e22ce 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.75));
+}
+
+/* Rotating Holographic Conic Border Accent */
+@keyframes conicRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-conic-spin {
+  animation: conicRotate 10s linear infinite;
+}
+
+/* Counter Pulse Beat Effect */
+@keyframes scoreHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-score-beat {
+  animation: scoreHeartbeat 3s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   AI LEARNING ROADMAP ENTERPRISE HIGH-END VISUAL UPGRADES
+   ========================================================================== */
+
+/* 1. Laser flow energy animation along SVG connector lines */
+@keyframes laserFlowPath {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-laser-flow {
+  stroke-dasharray: 8 6;
+  animation: laserFlowPath 1.8s linear infinite;
+}
+
+/* 2. Ambient moving background radial blobs */
+@keyframes ambientBlobPulse {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(15px, -15px) scale(1.12);
+    opacity: 0.55;
+  }
+}
+
+.animate-ambient-blob {
+  animation: ambientBlobPulse 8s ease-in-out infinite;
+}
+
+/* 3. Circular Progress Ring Smooth Transition */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.5s ease;
+}
+
+/* 4. Glowing Neon Card Borders */
+.roadmap-card-glow-active {
+  box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.25), inset 0 0 15px -5px rgba(245, 158, 11, 0.15);
+}
+
+.roadmap-card-glow-completed {
+  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.25), inset 0 0 15px -5px rgba(16, 185, 129, 0.15);
+}
+
+/* 5. Checkmark Success Pop Animation */
+@keyframes checkmarkPop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-checkmark-pop {
+  animation: checkmarkPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 6. Reduced Motion Accessibility override */
+@media (prefers-reduced-motion: reduce) {
+  .animate-laser-flow,
+  .animate-ambient-blob,
+  .animate-slow-breath-exact,
+  .animate-branch-breeze,
+  .pulse-ring-amber,
+  .pulse-ring-emerald,
+  .pulse-ring-blue {
+    animation: none !important;
+  }
+  .progress-ring-circle {
+    transition: none !important;
+  }
+}
+
